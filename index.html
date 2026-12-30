@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de-CH">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' data: blob: https://generativelanguage.googleapis.com https://api.anthropic.com https://api.openai.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual">
 <meta name="theme-color" content="#0b5f7a">
@@ -280,6 +280,66 @@
     table.ecprog tfoot td{border-top:2px solid var(--line);padding-top:8px;text-align:center}
     table.ecprog tfoot td.c-name{text-align:left}
   }
+
+  /* ===== v16: Hilfe-Seite ===== */
+  .hilfe-gross{width:100%;min-height:60px;font-size:21px;font-weight:800;border-radius:12px}
+  button.btn.hilfe-ki{background:#6a3fb5;border-color:#6a3fb5;color:#fff}
+  button.btn.hilfe-gross{min-height:60px}
+  .hilfe-res{margin-top:12px}
+  .hilfe-ok{background:var(--okbg);color:var(--ok);border:2px solid var(--ok);border-radius:12px;padding:14px;font-size:21px;font-weight:800;text-align:center}
+  .hilfe-kopf{font-size:18px;font-weight:800;color:var(--bad);margin:0 0 8px}
+  .hilfe-liste{list-style:none;margin:0;padding:0}
+  .hilfe-liste li{display:flex;gap:10px;align-items:center;border:1.5px solid #f0b4b4;background:#fff6f6;border-radius:12px;padding:10px;margin-bottom:8px}
+  .hilfe-liste li.hinweis{border-color:#e6c98a;background:#fffaf0}
+  .hilfe-liste .txt{flex:1;font-size:17px;line-height:1.35;min-width:0;overflow-wrap:anywhere}
+  .hilfe-liste .btn{flex:0 0 auto;min-height:48px;font-size:16px;padding:6px 12px}
+  details.hilfe-faq{border-top:1.5px solid var(--line)}
+  details.hilfe-faq > summary{min-height:52px;cursor:pointer;font-weight:700;font-size:18px;padding:12px 0;display:flex;align-items:center;gap:8px;list-style:none}
+  details.hilfe-faq > summary::-webkit-details-marker{display:none}
+  details.hilfe-faq > summary::before{content:'▸';color:var(--pri)}
+  details.hilfe-faq[open] > summary::before{content:'▾'}
+  details.hilfe-faq ol{margin:0 0 12px;padding-left:26px;font-size:17px;line-height:1.45}
+  details.hilfe-faq li{margin-bottom:4px}
+  #kiProblem{width:100%;font:inherit;font-size:18px;min-height:3.2em;border:2px solid #9fb2bd;border-radius:10px;padding:10px 12px}
+  .hilfe-msg{margin-top:10px;font-size:18px;font-weight:700;border-radius:10px;padding:10px 12px}
+  .hilfe-msg.ok{background:var(--okbg);color:var(--ok)}
+  .hilfe-msg.bad{background:var(--badbg);color:var(--bad)}
+  #kiText{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:15px;background:#f6f8f9;border:1.5px solid var(--line);border-radius:10px;padding:10px;margin:0 0 10px;max-height:50vh;overflow:auto}
+  .hilfe-ziel{outline:5px solid #ff9800 !important;outline-offset:3px;box-shadow:0 0 0 9px rgba(255,152,0,.35) !important;border-radius:8px}
+
+  /* ===== v16: KI-Chat auf der Hilfe-Seite ===== */
+  .kic-wahl{display:grid;grid-template-columns:1fr;gap:8px}
+  @media (min-width:601px){.kic-wahl{grid-template-columns:1fr 1fr 1fr}}
+  button.btn.kic-anb{min-height:60px;font-size:19px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}
+  button.btn.kic-anb .k{font-size:14px;font-weight:600;opacity:.85}
+  button.btn.kic-anb.on{background:var(--pri);border-color:var(--pri);color:#fff}
+  .kic-zeile{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;margin-top:8px;font-size:17px}
+  .kic-zeile .n{flex:1;min-width:140px;font-weight:700}
+  .kic-zeile .ok{color:var(--ok)} .kic-zeile .bad{color:var(--bad)}
+  .kic-zeile .btn{min-height:48px}
+  #kicCode{margin-top:12px;border-top:1.5px solid var(--line);padding-top:10px}
+  #kicCode h3{margin:0 0 6px;font-size:19px}
+  #kicCode input{width:100%;font-size:18px;min-height:52px}
+  #kicCode a{color:var(--pri);font-weight:700;overflow-wrap:anywhere}
+  .kic-gross{min-height:52px;font-size:18px}
+  #kicChat{margin-top:12px;border-top:1.5px solid var(--line);padding-top:10px}
+  .kic-verlauf{display:flex;flex-direction:column;gap:8px;margin-bottom:8px}
+  .kic-blase{max-width:92%;padding:10px 14px;border-radius:16px;font-size:18px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}
+  .kic-blase.ich{align-self:flex-end;background:var(--pri);color:#fff;border-bottom-right-radius:4px}
+  .kic-blase.ki{align-self:flex-start;background:#eef1f3;color:var(--txt);border-bottom-left-radius:4px}
+  .kic-wer{font-size:13px;font-weight:700;opacity:.75;display:block;margin-bottom:2px}
+  .kic-laden{font-size:18px;color:var(--mut);margin:4px 0 8px}
+  #kicEingabe{width:100%;font:inherit;font-size:18px;min-height:3.2em;border:2px solid #9fb2bd;border-radius:10px;padding:10px 12px}
+
+  /* ===== v16: PIN-Schutz für den KI-Chat ===== */
+  #kicPin h3{margin:0 0 6px;font-size:20px}
+  .pin-feld{width:100%;font-size:26px !important;letter-spacing:6px;min-height:56px;text-align:center}
+  .pin-gruppe{margin-bottom:10px}
+  button.btn.pin-btn{width:100%;min-height:54px;font-size:19px;margin-top:4px}
+  #kicPin .actions .btn{width:auto;flex:1}
+  button.btn.pin-link{display:block;margin:10px auto 0;border-color:transparent;text-decoration:underline;min-height:48px;font-size:17px}
+  .kic-pin-aktionen{margin-top:12px}
+  .kic-pin-aktionen .btn{min-height:48px;font-size:17px}
   /* Testversion: oranges Hinweisband */
   .test-band{background:#ff9800;color:#1c1200;font-size:17px;font-weight:700;line-height:1.3;text-align:center;padding:8px 12px;border-bottom:2px solid #c76a00}
 </style>
@@ -539,6 +599,59 @@
         <p class="note">Die Programme 10 und 11 sind für neue Programme vorbereitet. Du kannst ihre Preise später hier eintragen. Ohne eigenen Bon-Preis gilt für Bons derselbe Preis wie für das Programm.</p>
       </div>
     </section>
+    <!-- 11 Hilfe (v16) -->
+    <section class="pg" data-pg="hilfe">
+      <div class="card">
+        <h2>Hilfe</h2>
+        <p class="note" style="margin:0 0 10px">Geprüfter Tag: <b id="hilfeDatum"></b>. Die Prüfung ändert nichts an deinen Eingaben.</p>
+        <button class="btn pri hilfe-gross" type="button" id="hilfePruefen">🔍 Tag prüfen</button>
+        <div class="hilfe-res" id="hilfeRes" aria-live="polite"></div>
+      </div>
+      <div class="card">
+        <h2>Häufige Probleme</h2>
+        <div id="hilfeFaq"></div>
+      </div>
+      <div class="card">
+        <h2>Hilfe von einer KI (Claude, Gemini, ChatGPT)</h2>
+        <p class="note" style="margin:0 0 8px">Der Knopf kopiert alle Zahlen des Tages, die Formeln und die Prüf-Hinweise als Text. Füge ihn bei Claude, Gemini, ChatGPT oder Mika ein. Die App schickt nichts selbst.</p>
+        <div class="f"><label class="lbl" for="kiProblem">Was ist dein Problem? (freiwillig)</label><textarea id="kiProblem" rows="2" placeholder="z. B. Differenz Bar ist −20"></textarea></div>
+        <div class="actions" style="margin-top:10px">
+          <button class="btn hilfe-gross hilfe-ki full" type="button" id="kiKopieren">📋 Für KI kopieren</button>
+          <button class="btn full" type="button" id="kiTeilen" style="min-height:52px;font-size:18px">📤 Teilen</button>
+        </div>
+        <div class="hilfe-msg hidden" id="kiMsg" role="status"></div>
+        <details class="hilfe-faq" id="kiAnsicht" style="margin-top:8px">
+          <summary>Text ansehen</summary>
+          <pre id="kiText"></pre>
+        </details>
+      </div>
+      <div class="card" id="kiChatCard">
+        <h2>🤖 KI-Chat <span class="sum">freiwillig</span></h2>
+        <p class="note" style="margin:0 0 10px">Du kannst direkt hier mit einer KI über deinen Tag chatten. Dafür brauchst du einen eigenen Zugangscode vom Anbieter. Ohne Code funktioniert die App wie bisher, und «Für KI kopieren» geht immer.</p>
+        <div id="kicPin" class="hidden"></div>
+        <div id="kicInhalt">
+        <div class="kic-wahl" id="kicWahl" role="group" aria-label="Anbieter wählen"></div>
+        <div id="kicStatus"></div>
+        <div id="kicCode" class="hidden"></div>
+        <div id="kicChat" class="hidden">
+          <div class="kic-verlauf" id="kicVerlauf" aria-live="polite"></div>
+          <div class="kic-laden hidden" id="kicLaden">⏳ Die KI schreibt …</div>
+          <div class="hilfe-msg bad hidden" id="kicFehler" role="alert"></div>
+          <label class="lbl" for="kicEingabe">Deine Frage</label>
+          <textarea id="kicEingabe" rows="2" placeholder="z. B. Warum ist meine Differenz Bar nicht 0?"></textarea>
+          <div class="actions" style="margin-top:8px">
+            <button class="btn pri kic-gross" type="button" id="kicSenden">Senden</button>
+            <button class="btn kic-gross" type="button" id="kicNeu">Neuer Chat</button>
+          </div>
+          <p class="note">Die KI bekommt die Zahlen des geöffneten Tages (wie bei «Für KI kopieren», ohne Namen). Der Verlauf bleibt nur, bis du die App schliesst. Die KI kann sich irren – prüfe wichtige Zahlen selbst.</p>
+        </div>
+        <div class="actions kic-pin-aktionen" id="kicPinAktionen">
+          <button class="btn" type="button" id="kicSperren">🔒 Sperren</button>
+          <button class="btn" type="button" id="kicPinAendern">PIN ändern</button>
+        </div>
+        </div>
+      </div>
+    </section>
   </div>
 </section>
 
@@ -628,8 +741,8 @@ const DENOM = NOTEN.concat(MUENZEN);
 const LS_DAY = 'wsabr.day.';        // + YYYY-MM-DD
 const LS_SETTINGS = 'wsabr.settings';
 const DAY_VERSION = 2;
-const APP_VERSION = 'v15';          // = Name des Service-Worker-Caches (wsabr-v15)
-const APP_STAND = '29.12.2026';
+const APP_VERSION = 'v16';          // = Name des Service-Worker-Caches (wsabr-v16)
+const APP_STAND = '30.12.2026';
 const LS_META = 'wsabr.meta';
 
 /* =====================================================================
@@ -1430,7 +1543,8 @@ const PAGES = [
   { id: 'ausz',   name: 'Auszahlungen',    sub: c => fmt(c.abzug) },
   { id: 'bar',    name: 'Bargeld',         sub: c => fmt(c.barGezaehlt) },
   { id: 'zus',    name: 'Zusammenfassung', sub: c => fmt(c.differenz), cls: c => Math.abs(c.differenz) < 0.005 ? 'ok' : 'bad' },
-  { id: 'preise', name: 'Preise',          sub: c => pricesUnlocked ? '🔓 offen' : '🔒 gesperrt' }
+  { id: 'preise', name: 'Preise',          sub: c => pricesUnlocked ? '🔓 offen' : '🔒 gesperrt' },
+  { id: 'hilfe',  name: 'Hilfe',           sub: c => 'Tag prüfen' }
 ];
 function buildPageMenu() {
   const m = $('pageMenu'); m.innerHTML = '';
@@ -1532,7 +1646,9 @@ $('seiteZurueck').addEventListener('click', () => schliesseSeite(false));
 function showPage(i) {
   i = Math.max(0, Math.min(PAGES.length - 1, i));
   if (pricesUnlocked && PAGES[currentPage] && PAGES[currentPage].id === 'preise' && i !== currentPage) { pricesUnlocked = false; priceScope = 'all'; renderPriceLock(); }
+  if (PAGES[currentPage] && PAGES[currentPage].id === 'hilfe' && i !== currentPage && typeof kiSperren === 'function') kiSperren();
   currentPage = i;
+  if (PAGES[i] && PAGES[i].id === 'hilfe') renderHilfeErgebnis();
   qa('.pg').forEach((sec, k) => sec.classList.toggle('on', k === i));
   qa('.chip').forEach((b, k) => b.classList.toggle('on', k === i));
   const m = $('pageMenu'), chip = q('.chip[data-chip="' + i + '"]');
@@ -1730,6 +1846,818 @@ function recalc() {
     if (s) { s.textContent = p.sub(c); s.className = 's ' + (p.cls ? p.cls(c) : ''); }
   });
   return c;
+}
+
+/* =====================================================================
+   HILFE (v16): Tag prüfen, häufige Probleme, Text für KI kopieren
+   Nur Anzeige: nutzt calc(day) und dieselben Bedingungen wie die Warnungen in recalc().
+   ===================================================================== */
+const HILFE_FAQ = [
+  ['Differenz Bar stimmt nicht', [
+    'Tippe oben auf «🔍 Tag prüfen». Die Hinweise zeigen, wo etwas fehlt.',
+    'Geh zu «8 · Bargeld» und zähle Noten und Münzen noch einmal.',
+    'Prüfe bei «1 · Programme» die Zählerstände Start und Ende jedes Programms.',
+    'Prüfe auf der EC-Seite den Terminal-Betrag und bei jedem Programm die Anzahl EC und das Trinkgeld.',
+    'Prüfe auf der Bon-Seite die Anzahl Bon bei jedem Programm.',
+    'Prüfe bei «7 · Auszahlungen», ob ein Abzug fehlt oder zu viel ist.',
+    'Ist «Tagsumsatz Bar» kein Vielfaches von 0.05, ist eine Differenz bis ±0.02 normal (Rundung).'
+  ]],
+  ['Feld ist rot', [
+    'Ein Feld ist rot, wenn die Eingabe ungültig ist: Buchstaben, ein Minus oder bei einer Anzahl eine Kommazahl. Dann wird der Wert nicht gerechnet. Trag eine gültige Zahl ein.',
+    'Rot ist ein Feld auch, wenn ein Zähler Ende kleiner ist als Start, oder wenn Start oder Ende fehlt. Prüfe die Zählerstände.',
+    'Das Feld «EC Tagesumsatz Terminal» ist rot, wenn es leer ist oder der Betrag nicht zum erwarteten Wert passt.',
+    'Das Feld «Bon Total (gezählt)» ist rot, wenn es leer ist oder nicht zu den Bons aus den Programmen passt.',
+    'Oben erscheint bei ungültigen Eingaben zusätzlich ein roter Hinweis.'
+  ]],
+  ['EC stimmt nicht mit Terminal', [
+    'Öffne «2 · EC / Kreditkarte».',
+    'Trag oben bei «EC Tagesumsatz Terminal (CHF)» den Totalbetrag vom Tagesabschluss des Terminals ein, inklusive Trinkgeld.',
+    'Trag bei «Anzahl Transaktionen» die Anzahl vom Terminal ein.',
+    'Prüfe unter «EC pro Programm» bei jedem Programm die Anzahl EC und das Trinkgeld.',
+    'Unten zeigt «Differenz EC», ob es stimmt. 0.00 heisst: alles passt.',
+    'Das Trinkgeld von Waschkarten und Zusatzartikeln zählt auch zur «Gesamte Trinkgeld».'
+  ]],
+  ['Neuer Tag – Startzähler falsch', [
+    '«＋ Neuer Tag» übernimmt die Ende-Zähler des letzten gespeicherten Tages als Start.',
+    'Stammt der Start nicht vom direkten Vortag, zeigt die App oben einen Hinweis.',
+    'Du kannst den Start auch von Hand korrigieren.',
+    'Oder tippe bei «1 · Programme» unten auf «Start von Vortag übernehmen».',
+    'Oder fotografiere den Beleg vom Vortag mit «📷 Beleg fotografieren».'
+  ]],
+  ['Neues Programm anlegen / Preis ändern', [
+    'Geh in der Leiste zu «10 · Preise».',
+    'Tippe auf «🔒 Preise ändern» und bestätige.',
+    'Die Programme 10 und 11 sind schon vorbereitet: Trag dort den Preis ein.',
+    'Für ein weiteres Programm tippe unten auf «+ Programm».',
+    'Tippe danach auf «Speichern».',
+    'Ein neuer Preis gilt für den geöffneten Tag und für neue Tage. Frühere gespeicherte Tage behalten ihre Preise.'
+  ]],
+  ['App offline nutzen / installieren', [
+    'Die App funktioniert ohne Internet. Deine Daten bleiben auf dem Handy.',
+    'Android (Chrome): Die App mit Internet öffnen, oben rechts auf die drei Punkte ⋮ tippen, dann «App installieren» oder «Zum Startbildschirm hinzufügen».',
+    'iPhone / iPad (Safari): Unten auf das Teilen-Symbol tippen, dann «Zum Home-Bildschirm».',
+    'Danach startest du die App über ihr eigenes Symbol, auch ohne Internet.'
+  ]],
+  ['Sicherung machen (Export)', [
+    'Geh oben zum Reiter «Mehr».',
+    'Tippe bei «Sicherung (Daten)» auf «Alle Daten exportieren (JSON)».',
+    'Bewahre die Datei auf, zum Beispiel in Google Drive oder schicke sie dir per E-Mail.',
+    'Zurückholen: «Daten importieren (JSON)» und die Datei wählen.',
+    'Mach mindestens einmal pro Woche eine Sicherung.'
+  ]],
+  ['Excel / CSV herunterladen', [
+    'Ein Tag: Geh zu «9 · Zusammenfassung» und tippe unten auf «Tag als CSV».',
+    'Ein ganzer Monat: Geh zum Reiter «Monat», wähle den Monat und tippe auf «Monat als CSV».',
+    'Die Datei liegt in «Downloads». Tippe sie an, dann öffnet sie sich in Excel oder Google Tabellen.'
+  ]],
+  ['Neue Version kommt nicht', [
+    'Öffne die App mit Internet.',
+    'Schliesse die App ganz, auch aus der Liste der offenen Apps wischen.',
+    'Öffne sie wieder. Manchmal braucht es das zweimal, oder ein paar Minuten Geduld.',
+    'Lösche keine Browserdaten, sonst sind deine gespeicherten Tage weg.',
+    'Unter «Mehr» steht ganz unten bei «Sicherung (Daten)» die App-Version.'
+  ]]
+];
+
+// Liefert die Auffälligkeiten des geöffneten Tages. Jede mit Ziel { seite, sel } für «Hingehen».
+function pruefeTag() {
+  const d = day, c = calc(d), L = [];
+  const add = (text, seite, sel, hinweis) => L.push({ text, seite, sel, hinweis: !!hinweis });
+  const leer = (v) => !filled(v);
+  const V = (v) => filled(v) ? String(v).trim() : '–';
+
+  // 1. Ungültige Eingaben (rot markiert, werden nicht gerechnet) – gleiche Regeln wie markInvalid()
+  const inv = [];
+  const seen = new Set();
+  qa('input[data-kind]').forEach(e => {
+    if (!fieldBad(e.value, e.dataset.kind)) return;
+    const key = e.dataset.pbon != null ? 'b' + e.dataset.pbon : e.dataset.pec != null ? 'e' + e.dataset.pec : e.dataset.ptr != null ? 't' + e.dataset.ptr : e;
+    if (seen.has(key)) return;
+    seen.add(key);
+    const sec = e.closest('.pg');
+    inv.push({ label: e.getAttribute('aria-label') || 'Eingabe', wert: e.value, seite: sec ? sec.dataset.pg : 'prog', el: e });
+  });
+  inv.forEach(x => L.push({ text: 'Ungültige Eingabe bei «' + x.label + '»: «' + x.wert + '». Nur Zahlen ab 0 eintragen (Anzahlen ganz).', seite: x.seite, el: x.el, hinweis: false }));
+  d.programme.forEach((p, i) => {
+    if (filled(p.start) && filled(p.ende) && !fieldBad(p.start, 'int') && !fieldBad(p.ende, 'int') && num(p.ende) - num(p.start) > MAX_COUNT)
+      add(progName(i) + ': Ende − Start ist mehr als 100\'000 – ungültig, wird nicht gerechnet.', 'prog', '[data-ende="' + i + '"]');
+  });
+  if (filled(d.waesche.start) && filled(d.waesche.ende) && !fieldBad(d.waesche.start, 'int') && !fieldBad(d.waesche.ende, 'int') && num(d.waesche.ende) - num(d.waesche.start) > MAX_COUNT)
+    add('Waschzählerstand: Ende − Start ist mehr als 100\'000 – ungültig, wird nicht gerechnet.', 'prog', '#waEnde');
+
+  // 2. Zähler der Programme
+  c.prog.rows.forEach((p, i) => {
+    const pr = d.programme[i] || {};
+    const n = progName(i);
+    if (p.startFehlt) add(n + ': Zähler Start fehlt (Ende ' + V(pr.ende) + ') – wird nicht gezählt.', 'prog', '[data-start="' + i + '"]');
+    if (p.endeFehlt) add(n + ': Zähler Ende fehlt (Start ' + V(pr.start) + ').', 'prog', '[data-ende="' + i + '"]');
+    if (p.endeKleiner) add(n + ': Ende ' + V(pr.ende) + ' ist kleiner als Start ' + V(pr.start) + ' – wird nicht gezählt.', 'prog', '[data-ende="' + i + '"]');
+    if (p.gross) add(n + ': Anzahl ' + p.anzahl + ' ist mehr als ' + MAX_ANZAHL + ' an einem Tag – bitte Zählerstände prüfen.', 'prog', '[data-ende="' + i + '"]');
+    if (reserveOffen(d, i) && (p.anzahl > 0 || p.ecAnz > 0 || (p.bonAnz > 0 && reserveBonOffen(d, i))))
+      add(n + ' wird benutzt, hat aber noch keinen Preis. Bitte zuerst den Preis auf der Seite Preise eintragen.', 'preise', '[data-priceinp="' + i + '"]');
+  });
+
+  // 3. Waschzählerstand gesamt
+  if (c.waStartFehlt) add('Waschzählerstand gesamt: Zähler Start fehlt.', 'prog', '#waStart');
+  if (c.waEndeFehlt) add('Waschzählerstand gesamt: Zähler Ende fehlt.', 'prog', '#waEnde');
+  if (c.waNeg) add('Waschzählerstand gesamt: Ende ' + V(d.waesche.ende) + ' ist kleiner als Start ' + V(d.waesche.start) + '.', 'prog', '#waEnde');
+  if (c.waHas && c.waAnzahl > MAX_ANZAHL) add('Waschzählerstand gesamt: Total Autos ' + c.waAnzahl + ' ist mehr als ' + MAX_ANZAHL + ' an einem Tag – bitte prüfen.', 'prog', '#waEnde');
+
+  // 4. Kassen-Umsatzzähler
+  if (c.kasseStartFehlt) add('Kassen-Umsatzzähler: Zähler Start fehlt → Umsatz Waschstrasse = Summe der Programme (' + fmt(c.prog.total) + ').', 'prog', '#kaStart');
+  if (c.kasseEndeFehlt) add('Kassen-Umsatzzähler: Zähler Ende fehlt → Umsatz Waschstrasse = Summe der Programme (' + fmt(c.prog.total) + ').', 'prog', '#kaEnde');
+  if (c.kasseNeg) add('Kassen-Umsatzzähler: Ende ' + V(d.kasse.ende) + ' ist kleiner als Start ' + V(d.kasse.start) + ' → Umsatz Waschstrasse = Summe der Programme (' + fmt(c.prog.total) + ').', 'prog', '#kaEnde');
+  if (c.kasseCheck) add('Kassen-Umsatzzähler ' + fmt(c.kasseDiff) + ' passt nicht zur Summe der Programme ' + fmt(c.prog.total) + ' (Differenz ' + fmt(r2(c.kasseDiff - c.prog.total)) + '). Bitte Zählerstände und Preise prüfen.', 'prog', '#kaEnde');
+  const progBenutzt = d.programme.some(p => filled(p.start) || filled(p.ende));
+  if (leer(d.kasse.start) && leer(d.kasse.ende) && progBenutzt)
+    add('Kassen-Umsatzzähler ist leer → Umsatz Waschstrasse = Summe der Programme (' + fmt(c.prog.total) + ').', 'prog', '#kaStart', true);
+
+  // 5. EC / Terminal
+  if (!c.ecTerminalEntered && c.ecErwartet > 0.005) add('EC Tagesumsatz Terminal fehlt – erwartet ' + fmt(c.ecErwartet) + ' (EC Programme + Gesamte Trinkgeld).', 'ec', '#ecTerminal');
+  if (c.ecDiff !== null && Math.abs(c.ecDiff) > 0.005) add('Differenz EC ist ' + fmt(c.ecDiff) + ': Terminal ' + fmt(c.ecTerminal) + ', erwartet ' + fmt(c.ecErwartet) + ' (EC Programme ' + fmt(c.prog.ecTot) + ' + Gesamte Trinkgeld ' + fmt(c.trinkTotal) + ').', 'ec', '#ecTerminal');
+  if (leer(d.ec.transaktionen) && (c.prog.ecAnz > 0 || c.ecTerminalEntered)) add('Anzahl Transaktionen (EC-Terminal) fehlt. Laut Programmen: ' + c.prog.ecAnz + ' EC.', 'ec', '#ecTrans', true);
+
+  // 6. Bon
+  if (!c.bonGezEntered && c.bonErwartet > 0.005) add('Bon Total (gezählt) fehlt – erwartet ' + fmt(c.bonErwartet) + ' aus den Programmen.', 'bon', '#bonGez', true);
+  else if (c.bonDiff !== null && Math.abs(c.bonDiff) > 0.005) add('Bon gezählt ' + fmt(c.bonGezNum) + ' passt nicht zu Bon aus Programmen ' + fmt(c.bonErwartet) + ' (Differenz ' + fmt(c.bonDiff) + ').', 'bon', '#bonGez');
+  if (c.bonAnzDiff !== null && c.bonAnzDiff !== 0) add('Anzahl Bons gezählt ' + c.bonGezAnzNum + ' passt nicht zur Anzahl Bon aus Programmen ' + c.prog.bonAnz + '.', 'bon', '#bonGezAnz');
+
+  // 7. Bargeld
+  const barGezaehltEingetragen = Object.values(d.bargeld || {}).some(filled);
+  if (!barGezaehltEingetragen && Math.abs(c.tagesumsatzBar) > 0.005) add('Bargeld ist noch nicht gezählt. Tagsumsatz Bar: ' + fmt(c.tagesumsatzBar) + '.', 'bar', '[data-denom]');
+  else if (Math.abs(c.differenz) > 0.005) {
+    const cents = Math.round(Math.abs(c.tagesumsatzBar) * 100);
+    const rund = cents % 5 !== 0 && Math.abs(c.differenz) <= 0.02 + 1e-9;
+    add('Differenz Bar ist ' + fmt(c.differenz) + ': Total Bar gezählt ' + fmt(c.barGezaehlt) + ', Tagsumsatz Bar ' + fmt(c.tagesumsatzBar) + '.' + (rund ? ' Eine Differenz bis ±0.02 kann Rundung sein.' : ''), 'bar', '[data-denom]', rund);
+  }
+  return L;
+}
+
+let hilfeGeprueft = false;
+function renderHilfeErgebnis() {
+  const box = $('hilfeRes'); if (!box) return;
+  $('hilfeDatum').textContent = weekday(currentDate) + ' ' + fmtDate(currentDate);
+  if (!hilfeGeprueft) { box.innerHTML = ''; return; }
+  const L = pruefeTag();
+  box.innerHTML = '';
+  const fehler = L.filter(x => !x.hinweis).length;
+  if (!L.length) { box.append(el('div', { class: 'hilfe-ok' }, '✓ Alles in Ordnung')); return; }
+  if (!fehler) box.append(el('div', { class: 'hilfe-ok', style: 'margin-bottom:10px' }, '✓ Alles in Ordnung – nur Hinweise'));
+  else box.append(el('p', { class: 'hilfe-kopf' }, fehler === 1 ? '1 Auffälligkeit gefunden' : fehler + ' Auffälligkeiten gefunden'));
+  const ul = el('ul', { class: 'hilfe-liste' });
+  L.forEach(x => {
+    const b = el('button', { class: 'btn', type: 'button' }, 'Hingehen');
+    b.addEventListener('click', () => hilfeHingehen(x));
+    ul.append(el('li', { class: x.hinweis ? 'hinweis' : '' }, [el('div', { class: 'txt' }, (x.hinweis ? 'ℹ ' : '⚠ ') + x.text), b]));
+  });
+  box.append(ul);
+}
+function hilfeHingehen(x) {
+  const i = PAGES.findIndex(p => p.id === x.seite);
+  if (i < 0) return;
+  showTab('tag');
+  if (istEigeneSeite(i)) { if (seiteOffen) wechsleEigeneSeite(i); else oeffneSeite(i); }
+  else { if (seiteOffen) verlasseSeite(i, true); else showPage(i); }
+  setTimeout(() => {
+    let t = x.el && x.el.isConnected ? x.el : (x.sel ? q(x.sel) : null);
+    if (t && x.sel && /data-p/.test(x.sel)) { const sec = q('.pg[data-pg="' + x.seite + '"]'); const inSec = sec && sec.querySelector(x.sel); if (inSec) t = inSec; }
+    if (!t) return;
+    t.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    qa('.hilfe-ziel').forEach(e => e.classList.remove('hilfe-ziel'));
+    t.classList.add('hilfe-ziel');
+    try { if (t.matches('input,textarea')) t.focus({ preventScroll: true }); } catch (e) {}
+    setTimeout(() => t.classList.remove('hilfe-ziel'), 3500);
+  }, 350);
+}
+
+function buildHilfeFaq() {
+  const c = $('hilfeFaq'); if (!c) return;
+  c.innerHTML = '';
+  HILFE_FAQ.forEach(([frage, schritte]) => {
+    const ol = el('ol');
+    schritte.forEach(s => ol.append(el('li', {}, s)));
+    c.append(el('details', { class: 'hilfe-faq' }, [el('summary', {}, frage), ol]));
+  });
+}
+
+// ---------- Text für KI ----------
+function kiText() {
+  const d = day, c = calc(d);
+  const V = (v) => filled(v) ? String(v).trim() : '–';
+  const out = [];
+  out.push('Ich nutze eine Tagesabrechnungs-App für eine Waschstrasse. Bitte hilf mir, den Fehler zu finden. Antworte auf Deutsch, einfach, in kurzen Schritten.');
+  out.push('');
+  const problem = ($('kiProblem') && $('kiProblem').value || '').trim();
+  out.push('MEIN PROBLEM:');
+  out.push(problem || '(nicht beschrieben)');
+  out.push('');
+  out.push('APP: Tagesabrechnung ' + APP_VERSION + ' · Tag: ' + weekday(currentDate) + ' ' + fmtDate(currentDate) + ' · erstellt am ' + fmtDate(todayStr()));
+  out.push('');
+  out.push('FORMELN DER APP:');
+  out.push('- Anzahl Programm = Zähler Ende − Zähler Start (fehlt der Start oder ist Ende kleiner als Start, wird 0 gezählt)');
+  out.push('- Total Programm = Anzahl × Preis; Bar Programm = Total − EC − Bon');
+  out.push('- EC Programm = Anzahl EC × Preis; Trinkgeld ist kein Umsatz');
+  out.push('- Bon Programm = Anzahl Bon × Bon-Preis (ohne eigenen Bon-Preis gilt der Programm-Preis)');
+  out.push('- Waschstrasse = Kassenzähler Ende − Start (ohne gültigen Kassenzähler: Summe der Programme)');
+  out.push('- Tagsumsatz = Waschstrasse (Kassenzähler Ende − Start) + Waschkarten + Zusatzartikel + Staubsauger');
+  out.push('- Waschkarten / Zusatzartikel = Anzahl Bar × Wert + Anzahl EC × Wert');
+  out.push('- Gesamte Trinkgeld = Trinkgeld Programme + Trinkgeld Waschkarten + Trinkgeld Zusatzartikel');
+  out.push('- Erwartet am Terminal = EC Programme + Gesamte Trinkgeld');
+  out.push('- − EC = EC Tagesumsatz (Terminal, inkl. Trinkgeld) + Waschkarten EC + Zusatzartikel EC (ohne Terminal-Eingabe wird der erwartete Wert verwendet)');
+  out.push('- Tagsumsatz Bar = Tagsumsatz − Bon − EC − Abzug');
+  out.push('- Total Bar gezählt = Summe Noten + Münzen (Anzahl × Wert)');
+  out.push('- Differenz Bar = Total Bar gezählt − Tagsumsatz Bar');
+  out.push('- Differenz EC = Terminal − (EC Programme + Gesamte Trinkgeld)');
+  out.push('- Differenz Bon = Bon Total gezählt − Bon aus Programmen');
+  out.push('');
+  out.push('EINGEGEBENE WERTE:');
+  out.push('Waschzählerstand gesamt: Start ' + V(d.waesche.start) + ', Ende ' + V(d.waesche.ende));
+  out.push('Kassen-Umsatzzähler: Start ' + V(d.kasse.start) + ', Ende ' + V(d.kasse.ende));
+  out.push('');
+  out.push('Programme (Preis | Start | Ende | Anzahl | EC Anzahl | Trinkgeld | Bon Anzahl):');
+  d.programme.forEach((p, i) => {
+    const r = c.prog.rows[i] || {};
+    const preis = reserveOffen(d, i) ? 'offen' : fmt(num(d.preise[i]));
+    const bp = reserveBonOffen(d, i) ? '' : (Array.isArray(d.bonPreise) && d.bonPreise[i] != null && d.bonPreise[i] !== '' ? ' | Bon-Preis ' + fmt(num(d.bonPreise[i])) : '');
+    out.push('- ' + progName(i) + ': ' + preis + ' | ' + V(p.start) + ' | ' + V(p.ende) + ' | ' + (r.anzahl || 0) + ' | ' + V(p.ecAnz) + ' | ' + V(p.trink) + ' | ' + V(p.bonAnz) + bp);
+  });
+  out.push('');
+  out.push('EC-Terminal: Tagesumsatz ' + V(d.ec.terminal) + ' | Anzahl Transaktionen ' + V(d.ec.transaktionen));
+  out.push('Bon gezählt: Total ' + V(d.bonGez && d.bonGez.total) + ' | Anzahl Bons ' + V(d.bonGez && d.bonGez.anzahl));
+  out.push('');
+  out.push('Waschkarten' + (filled(d.kartenNr) ? ' (Nr. ' + d.kartenNr + ')' : '') + ' (Wert | Bar Anzahl | EC Anzahl | Trinkgeld):');
+  if (!d.karten.length) out.push('- keine');
+  d.karten.forEach((r, i) => out.push('- Karte ' + (i + 1) + ': ' + V(r.wert) + ' | ' + V(r.barAnz) + ' | ' + V(r.ecAnz) + ' | ' + V(r.trink)));
+  out.push('');
+  out.push('Zusatzartikel (Wert | Bar Anzahl | EC Anzahl | Trinkgeld):');
+  if (!d.zusatz.length) out.push('- keine');
+  d.zusatz.forEach(r => out.push('- ' + (filled(r.name) ? r.name : 'Artikel') + (filled(r.nr) ? ' ' + r.nr : '') + ': ' + V(r.wert) + ' | ' + V(r.barAnz) + ' | ' + V(r.ecAnz) + ' | ' + V(r.trink)));
+  out.push('');
+  out.push('Staubsauger (Umsatz | Zählerstand):');
+  d.staub.forEach((r, i) => out.push('- Staubsauger ' + (i + 1) + ': ' + V(r.umsatz) + ' | ' + V(r.zaehler)));
+  out.push('');
+  out.push('Auszahlungen (Abzug):');
+  if (!d.auszahlungen.length) out.push('- keine');
+  d.auszahlungen.forEach(r => out.push('- ' + (filled(r.text) ? r.text : 'Auszahlung') + ': ' + V(r.betrag)));
+  out.push('');
+  out.push('Bargeld (Wert × Anzahl):');
+  const bg = DENOM.filter(dn => filled(d.bargeld[denomKey(dn)]));
+  if (!bg.length) out.push('- nichts eingetragen');
+  bg.forEach(dn => out.push('- ' + denomLabel(dn) + ' × ' + d.bargeld[denomKey(dn)]));
+  if (filled(d.bemerkungen)) { out.push(''); out.push('Mitteilungen:'); out.push(String(d.bemerkungen)); }
+  out.push('');
+  out.push('BERECHNETE ERGEBNISSE:');
+  out.push('- Summe Programme: Anzahl ' + c.prog.anzahl + ', Total ' + fmt(c.prog.total));
+  out.push('- Waschstrasse: ' + fmt(c.waschstrasse));
+  out.push('- Waschkarten: ' + fmt(c.kartenTot) + ' (Bar ' + fmt(c.kSum.barTot) + ', EC ' + fmt(c.kSum.ecTot) + ')');
+  out.push('- Zusatzartikel: ' + fmt(c.zusatzTot) + ' (Bar ' + fmt(c.zSum.barTot) + ', EC ' + fmt(c.zSum.ecTot) + ')');
+  out.push('- Staubsauger: ' + fmt(c.staub));
+  out.push('- Tagsumsatz: ' + fmt(c.tagesumsatz));
+  out.push('- Bon: ' + fmt(c.bon) + ' (' + c.prog.bonAnz + ' Bons)');
+  out.push('- EC Total Programme: ' + fmt(c.prog.ecTot) + ' (' + c.prog.ecAnz + ' EC)');
+  out.push('- Gesamte Trinkgeld: ' + fmt(c.trinkTotal));
+  out.push('- Erwartet am Terminal: ' + fmt(c.ecErwartet));
+  out.push('- EC-Abzug total: ' + fmt(c.ecAbzug));
+  out.push('- Differenz EC: ' + (c.ecDiff === null ? '– (Terminal fehlt)' : fmt(c.ecDiff)));
+  out.push('- Abzug (Auszahlungen): ' + fmt(c.abzug));
+  out.push('- Tagsumsatz Bar: ' + fmt(c.tagesumsatzBar));
+  out.push('- Total Bar gezählt: ' + fmt(c.barGezaehlt) + ' (Noten ' + fmt(c.noten) + ', Münzen ' + fmt(c.muenzen) + ')');
+  out.push('- Differenz Bar: ' + fmt(c.differenz));
+  out.push('- Differenz Bon: ' + (c.bonDiff === null ? '– (nicht gezählt)' : fmt(c.bonDiff)));
+  out.push('');
+  const L = pruefeTag();
+  out.push('PRÜF-HINWEISE DER APP:');
+  if (!L.length) out.push('- Keine Auffälligkeiten gefunden.');
+  L.forEach(x => out.push('- ' + (x.hinweis ? 'Hinweis: ' : '') + x.text));
+  return out.join('\n');
+}
+
+function kopiereFallback(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.cssText = 'position:fixed;top:0;left:0;width:2em;height:2em;padding:0;border:0;opacity:0;font-size:16px';
+  document.body.appendChild(ta);
+  const aktiv = document.activeElement;
+  let ok = false;
+  try {
+    ta.focus(); ta.select();
+    ta.setSelectionRange(0, text.length);
+    ok = document.execCommand('copy');
+  } catch (e) { ok = false; }
+  ta.remove();
+  try { if (aktiv && aktiv.focus) aktiv.focus({ preventScroll: true }); } catch (e) {}
+  return ok;
+}
+async function kopiereText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+    try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+  }
+  return kopiereFallback(text);
+}
+function kiMeldung(text, ok) {
+  const m = $('kiMsg');
+  m.textContent = text;
+  m.className = 'hilfe-msg ' + (ok ? 'ok' : 'bad');
+}
+function zeigeKiText() { const t = kiText(); $('kiText').textContent = t; return t; }
+
+function initHilfe() {
+  buildHilfeFaq();
+  $('hilfePruefen').addEventListener('click', () => { hilfeGeprueft = true; renderHilfeErgebnis(); });
+  $('kiKopieren').addEventListener('click', async () => {
+    const t = zeigeKiText();
+    const ok = await kopiereText(t);
+    if (ok) kiMeldung('✓ Kopiert – jetzt bei Claude, Gemini oder ChatGPT einfügen', true);
+    else { $('kiAnsicht').open = true; kiMeldung('Kopieren hat nicht geklappt. Öffne «Text ansehen», halte den Text gedrückt und wähle «Kopieren».', false); }
+  });
+  const teilen = $('kiTeilen');
+  teilen.addEventListener('click', async () => {
+    const t = zeigeKiText();
+    if (!navigator.share) {   // kein Teilen möglich → kopieren
+      const ok = await kopiereText(t);
+      kiMeldung(ok ? '✓ Kopiert – jetzt bei Claude, Gemini oder ChatGPT einfügen' : 'Teilen und Kopieren haben nicht geklappt. Öffne «Text ansehen» und kopiere den Text von Hand.', ok);
+      if (!ok) $('kiAnsicht').open = true;
+      return;
+    }
+    try { await navigator.share({ title: 'Tagesabrechnung ' + fmtDate(currentDate), text: t }); }
+    catch (e) { if (!e || e.name !== 'AbortError') kiMeldung('Teilen hat nicht geklappt. Bitte «Für KI kopieren» benutzen.', false); }
+  });
+  $('kiAnsicht').addEventListener('toggle', () => { if ($('kiAnsicht').open) zeigeKiText(); });
+  $('kiProblem').addEventListener('input', () => { if ($('kiAnsicht').open) zeigeKiText(); });
+}
+
+/* =====================================================================
+   KI-CHAT (v16, freiwillig): Gemini, Claude oder ChatGPT mit eigenem Zugangscode
+   Codes liegen nur unter LS_KI im localStorage und gelangen in keine Ausgabe.
+   ===================================================================== */
+const LS_KI = 'wsabr.ki.zugang';
+// Modellnamen zentral: hier tauschen, wenn ein Anbieter ein Modell ablöst.
+const KI_MODELLE = { gemini: 'gemini-3.8-flash', claude: 'claude-haiku-5-5', openai: 'gpt-6-luna' };
+const KI_ANBIETER = [
+  { id: 'gemini', name: 'Gemini', kosten: 'gratis',
+    wo: 'Öffne Google AI Studio, melde dich mit deinem Google-Konto an und erstelle einen Code. Kopiere ihn und füge ihn unten ein.',
+    tipp: 'Tipp (freiwillig): Du kannst den Code in Google AI Studio bzw. der Google Cloud Console auf die Website https://ayoub971-prog.github.io/* beschränken.',
+    link: 'https://aistudio.google.com/apikey', linkText: 'aistudio.google.com/apikey' },
+  { id: 'claude', name: 'Claude', kosten: 'kostet pro Frage ein paar Rappen',
+    wo: 'Öffne die Claude Console, melde dich an und erstelle unter «API Keys» einen Code. Kopiere ihn und füge ihn unten ein.',
+    link: 'https://console.anthropic.com', linkText: 'console.anthropic.com' },
+  { id: 'openai', name: 'ChatGPT', kosten: 'kostet pro Frage ein paar Rappen',
+    wo: 'Öffne die OpenAI-Plattform, melde dich an und erstelle einen neuen Code. Kopiere ihn und füge ihn unten ein.',
+    link: 'https://platform.openai.com/api-keys', linkText: 'platform.openai.com/api-keys' }
+];
+const kiInfo = (id) => KI_ANBIETER.find(a => a.id === id);
+let kiCodes = {};          // { gemini: '...', ... } – wird nie angezeigt
+let kiFehlerhaft = {};     // Anbieter, deren Code zuletzt abgelehnt wurde
+let kicWahl = null;        // gewählter Anbieter
+let kicVerlauf = [];       // [{ rolle: 'ich'|'ki', text, anbieter }] nur für die Sitzung
+let kicBeschaeftigt = false;
+
+function kiCodesLaden() { kiSpeicherLesen(); kiCodes = {}; kiFehlerhaft = {}; kiEntsperrt = false; kiPinKey = null; }
+
+const kiVerbunden = (id) => !!kiCodes[id] && !kiFehlerhaft[id];
+
+class KiFehler extends Error { constructor(art, msg) { super(msg); this.art = art; } }
+function kiFehlerAusStatus(status, bodyText) {
+  const t = String(bodyText || '').toLowerCase();
+  if (status === 401 || status === 403 || /api[_ ]key not valid|api_key_invalid|invalid[_ ]api[_ ]key|invalid x-api-key|authentication/.test(t) && (status === 400 || status === 401 || status === 403))
+    return new KiFehler('code', 'Der Code wurde nicht akzeptiert. Bitte prüfe, ob du den ganzen Code kopiert hast, oder erstelle einen neuen.');
+  if (status === 429) return new KiFehler('limit', 'Limit erreicht: Zu viele Fragen in kurzer Zeit oder das Guthaben beim Anbieter ist aufgebraucht. Bitte später nochmals versuchen.');
+  if (status === 404) return new KiFehler('modell', 'Das KI-Modell wurde beim Anbieter nicht gefunden. Die App braucht dann eine Aktualisierung.');
+  if (status >= 500) return new KiFehler('server', 'Der Anbieter hat gerade eine Störung. Bitte später nochmals versuchen.');
+  return new KiFehler('andere', 'Die Anfrage hat nicht geklappt (Fehler ' + status + '). Bitte später nochmals versuchen.');
+}
+async function kiFetch(url, opts) {
+  if (navigator.onLine === false) throw new KiFehler('offline', 'Kein Internet. Der KI-Chat braucht eine Internetverbindung. Die übrige App funktioniert auch offline.');
+  let res;
+  try { res = await fetch(url, Object.assign({ cache: 'no-store' }, opts)); }
+  catch (e) { throw new KiFehler('offline', 'Keine Verbindung zum Anbieter. Bitte prüfe das Internet und versuche es nochmals.'); }
+  const txt = await res.text();
+  if (!res.ok) throw kiFehlerAusStatus(res.status, txt);
+  try { return JSON.parse(txt); } catch (e) { throw new KiFehler('andere', 'Die Antwort der KI konnte nicht gelesen werden.'); }
+}
+
+// verlauf: [{ rolle: 'ich'|'ki', text }], system: Systemkontext
+async function kiAnfrage(anbieter, code, system, verlauf, maxTokens) {
+  if (anbieter === 'gemini') {
+    const contents = verlauf.map(m => ({ role: m.rolle === 'ich' ? 'user' : 'model', parts: [{ text: m.text }] }));
+    const j = await kiFetch('https://generativelanguage.googleapis.com/v1beta/models/' + KI_MODELLE.gemini + ':generateContent', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': code },
+      body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents, generationConfig: { maxOutputTokens: maxTokens } })
+    });
+    const parts = j && j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts;
+    return (parts || []).map(p => p.text || '').join('').trim();
+  }
+  if (anbieter === 'claude') {
+    const messages = verlauf.map(m => ({ role: m.rolle === 'ich' ? 'user' : 'assistant', content: m.text }));
+    const j = await kiFetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-api-key': code, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+      body: JSON.stringify({ model: KI_MODELLE.claude, max_tokens: maxTokens, system, messages })
+    });
+    return ((j && j.content) || []).filter(b => b.type === 'text').map(b => b.text).join('').trim();
+  }
+  const messages = [{ role: 'system', content: system }].concat(verlauf.map(m => ({ role: m.rolle === 'ich' ? 'user' : 'assistant', content: m.text })));
+  const j = await kiFetch('https://api.openai.com/v1/chat/completions', {
+    method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + code },
+    body: JSON.stringify({ model: KI_MODELLE.openai, messages, max_completion_tokens: maxTokens })
+  });
+  const msg = j && j.choices && j.choices[0] && j.choices[0].message;
+  return String((msg && msg.content) || '').trim();
+}
+
+function kiSystemKontext() {
+  return 'Du hilfst bei der Tagesabrechnung einer Waschstrasse. Antworte auf Deutsch (Schweiz, immer «ss» statt «ß»), kurz und einfach, in kurzen Schritten. ' +
+    'Wenn Zahlen nicht stimmen, sage, wo man nachsehen soll. Erfinde keine Zahlen.\n\n' + kiText();
+}
+
+function kicRender() {
+  const wahl = $('kicWahl'); if (!wahl) return;
+  kiPinRender();
+  const akt = $('kicPinAktionen');
+  if (akt) akt.classList.toggle('hidden', !kiEntsperrt);
+  if (!kiEntsperrt && kiPinVorhanden()) { $('kicChat').classList.add('hidden'); return; }
+  if (!kiEntsperrt && (kiAltKlartext || kiPinModus === 'neu')) { $('kicChat').classList.add('hidden'); return; }
+  wahl.innerHTML = '';
+  KI_ANBIETER.forEach(a => {
+    const b = el('button', { class: 'btn kic-anb' + (kicWahl === a.id ? ' on' : ''), type: 'button', 'data-kic': a.id, 'aria-pressed': kicWahl === a.id ? 'true' : 'false' },
+      [el('span', {}, a.name + (kiVerbunden(a.id) ? ' ✓' : '')), el('span', { class: 'k' }, a.kosten)]);
+    b.addEventListener('click', () => { kicWahl = a.id; kicRender(); });
+    wahl.append(b);
+  });
+  // Status aller Anbieter mit Code oder Fehler
+  const st = $('kicStatus'); st.innerHTML = '';
+  KI_ANBIETER.forEach(a => {
+    if (!kiCodes[a.id] && !kiFehlerhaft[a.id]) return;
+    const ok = kiVerbunden(a.id);
+    const rm = el('button', { class: 'btn', type: 'button', 'data-kic-entfernen': a.id }, 'Verbindung entfernen');
+    rm.addEventListener('click', async () => {
+      delete kiCodes[a.id]; delete kiFehlerhaft[a.id]; await kiCodesSpeichern();
+      kicRender(); toast('Verbindung zu ' + a.name + ' entfernt.');
+    });
+    st.append(el('div', { class: 'kic-zeile' }, [
+      el('span', { class: 'n' }, [a.name + ': ', el('span', { class: ok ? 'ok' : 'bad' }, ok ? '✓ verbunden' : 'Code ungültig oder abgelaufen')]), rm
+    ]));
+  });
+  // Code-Feld nur, wenn ein Anbieter gewählt ist und sein Code fehlt oder fehlgeschlagen ist
+  const cb = $('kicCode'); cb.innerHTML = '';
+  const a = kicWahl ? kiInfo(kicWahl) : null;
+  if (a && !kiVerbunden(a.id)) {
+    cb.classList.remove('hidden');
+    cb.append(el('h3', {}, 'Zugangscode für ' + a.name));
+    if (kiFehlerhaft[a.id]) cb.append(el('div', { class: 'hilfe-msg bad' }, 'Der gespeicherte Code von ' + a.name + ' wurde nicht mehr akzeptiert. Bitte füge einen neuen Code ein.'));
+    cb.append(el('p', { class: 'note', style: 'margin:0 0 8px' }, [a.wo + ' ', el('a', { href: a.link, target: '_blank', rel: 'noopener noreferrer' }, a.linkText)]));
+    if (a.tipp) cb.append(el('p', { class: 'note', style: 'margin:0 0 8px' }, a.tipp));
+    const inp = el('input', { type: 'password', id: 'kicCodeFeld', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': 'Zugangscode für ' + a.name, placeholder: 'Code hier einfügen' });
+    const msg = el('div', { class: 'hilfe-msg bad hidden', id: 'kicCodeMsg', role: 'alert' });
+    const btn = el('button', { class: 'btn pri kic-gross full', type: 'button', id: 'kicVerbinden', style: 'width:100%;margin-top:8px' }, 'Verbinden');
+    btn.addEventListener('click', () => kicVerbinden(a.id, inp, btn, msg));
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); kicVerbinden(a.id, inp, btn, msg); } });
+    cb.append(inp, btn, msg);
+  } else cb.classList.add('hidden');
+  // Chat, wenn der gewählte Anbieter verbunden ist
+  const chat = $('kicChat');
+  chat.classList.toggle('hidden', !(a && kiVerbunden(a.id)));
+  kicRenderVerlauf();
+}
+function kicRenderVerlauf() {
+  const v = $('kicVerlauf'); if (!v) return;
+  v.innerHTML = '';
+  if (!kicVerlauf.length) v.append(el('p', { class: 'note', style: 'margin:0' }, 'Stelle deine Frage zum geöffneten Tag (' + fmtDate(currentDate) + ').'));
+  kicVerlauf.forEach(m => {
+    v.append(el('div', { class: 'kic-blase ' + m.rolle }, [el('span', { class: 'kic-wer' }, m.rolle === 'ich' ? 'Du' : kiInfo(m.anbieter).name), m.text]));
+  });
+}
+async function kicVerbinden(id, inp, btn, msg) {
+  const code = inp.value.trim();
+  const zeige = (t) => { msg.textContent = t; msg.classList.remove('hidden'); };
+  msg.classList.add('hidden');
+  if (!code) { zeige('Bitte zuerst den Code einfügen.'); inp.focus(); return; }
+  btn.disabled = true; btn.textContent = 'Prüfe …';
+  try {
+    await kiAnfrage(id, code, 'Antworte nur mit: OK', [{ rolle: 'ich', text: 'Test. Antworte nur mit OK.' }], 20);
+    inp.value = '';
+    kiCodes[id] = code; delete kiFehlerhaft[id];
+    if (!kiPinVorhanden()) {
+      // erste Verbindung: zuerst PIN anlegen, erst dann chiffriert speichern
+      kiPinModus = 'neu';
+      kicRender();
+      toast('✓ ' + kiInfo(id).name + ' verbunden. Bitte jetzt eine PIN anlegen.');
+      const f = $('pinNeu1'); if (f) f.focus();
+      return;
+    }
+    const gespeichert = await kiCodesSpeichern();
+    kicRender();
+    toast(gespeichert ? '✓ ' + kiInfo(id).name + ' verbunden.' : '✓ ' + kiInfo(id).name + ' verbunden (nur bis die App geschlossen wird).');
+  } catch (e) {
+    inp.value = '';
+    zeige(e instanceof KiFehler ? e.message : 'Verbinden hat nicht geklappt. Bitte nochmals versuchen.');
+    inp.focus();
+  } finally { btn.disabled = false; btn.textContent = 'Verbinden'; }
+}
+async function kicSenden() {
+  if (kicBeschaeftigt || !kicWahl || !kiVerbunden(kicWahl)) return;
+  const feld = $('kicEingabe');
+  const frage = feld.value.trim();
+  const fehler = $('kicFehler'); fehler.classList.add('hidden');
+  if (!frage) { feld.focus(); return; }
+  const anbieter = kicWahl;
+  kicVerlauf.push({ rolle: 'ich', text: frage, anbieter });
+  feld.value = '';
+  kicRenderVerlauf();
+  kicBeschaeftigt = true;
+  $('kicLaden').classList.remove('hidden');
+  $('kicSenden').disabled = true;
+  try {
+    const verlauf = kicVerlauf.filter(m => m.rolle === 'ich' || m.text).map(m => ({ rolle: m.rolle, text: m.text }));
+    const antwort = await kiAnfrage(anbieter, kiCodes[anbieter], kiSystemKontext(), verlauf, 1500);
+    kicVerlauf.push({ rolle: 'ki', text: antwort || 'Die KI hat keine Antwort geschickt. Bitte frage nochmals.', anbieter });
+  } catch (e) {
+    fehler.textContent = e instanceof KiFehler ? e.message : 'Die Frage konnte nicht gesendet werden. Bitte nochmals versuchen.';
+    fehler.classList.remove('hidden');
+    if (e instanceof KiFehler && e.art === 'code') { kiFehlerhaft[anbieter] = true; await kiCodesSpeichern(); kicRender(); }
+  } finally {
+    kicBeschaeftigt = false;
+    $('kicLaden').classList.add('hidden');
+    $('kicSenden').disabled = false;
+    kicRenderVerlauf();
+    const letzte = $('kicVerlauf').lastElementChild; if (letzte && letzte.scrollIntoView) letzte.scrollIntoView({ block: 'nearest' });
+  }
+}
+function initKiChat() {
+  if (!$('kiChatCard')) return;
+  kiCodesLaden();
+  kiPinHooks();
+  $('kicSperren').addEventListener('click', () => { kiSperren(); toast('KI-Chat gesperrt.'); });
+  $('kicPinAendern').addEventListener('click', () => { if (!kiEntsperrt) return; kiPinModus = 'aendern'; kicRender(); const f = $('pinAlt'); if (f) f.focus(); });
+  $('kicSenden').addEventListener('click', kicSenden);
+  $('kicNeu').addEventListener('click', () => { kicVerlauf = []; $('kicFehler').classList.add('hidden'); $('kicEingabe').value = ''; kicRenderVerlauf(); });
+  kicRender();
+}
+
+/* =====================================================================
+   PIN-SCHUTZ FÜR DEN KI-CHAT (v16)
+   Zugangscodes werden nur chiffriert gespeichert: PBKDF2 (SHA-256) aus der PIN → AES-GCM.
+   Dechiffrierte Codes liegen nur im Arbeitsspeicher (kiCodes), solange entsperrt.
+   ===================================================================== */
+const KI_PIN_ITER = 310000;
+const KI_PIN_PRUEF = 'wsabr-ki-pin-ok';
+let KI_SPERRE_MS = 10 * 60 * 1000;     // Auto-Sperre nach 10 Minuten ohne Bedienung (im Test verkürzbar)
+let kiSpeicher = null;     // Inhalt von LS_KI: { v: 2, salt, iter, pruef, codes, fehler, fehlversuche, sperreBis, sperrstufe } oder alte Klartext-Form
+let kiAltKlartext = null;  // alte Codes im Klartext aus 183f128, bis die PIN angelegt ist
+let kiPinKey = null;       // AES-Geheimnis im Arbeitsspeicher
+let kiEntsperrt = false;
+let kiSperrTimer = null;
+let kiPinModus = null;     // 'neu' | 'auf' | 'aendern'
+let kiWarteTimer = null;
+
+const kiB64 = (buf) => { const u = new Uint8Array(buf); let s = ''; for (let i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s); };
+const kiUnb64 = (s) => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const kiZufall = (n) => crypto.getRandomValues(new Uint8Array(n));
+const kiPinGueltig = (p) => /^[0-9]{4,8}$/.test(p);
+
+function kiSpeicherLesen() {
+  let o = null;
+  try { o = JSON.parse(localStorage.getItem(LS_KI) || 'null'); } catch (e) { o = null; }
+  kiSpeicher = null; kiAltKlartext = null;
+  if (!o || typeof o !== 'object') return;
+  if (o.v === 2) { kiSpeicher = o; if (!o.codes || typeof o.codes !== 'object') o.codes = {}; return; }
+  // alte Form { gemini: 'Klartext', ... }
+  const alt = {};
+  Object.keys(o).forEach(k => { if (kiInfo(k) && typeof o[k] === 'string' && o[k]) alt[k] = o[k]; });
+  if (Object.keys(alt).length) kiAltKlartext = alt;
+}
+function kiSpeicherSchreiben() {
+  try {
+    if (kiSpeicher) localStorage.setItem(LS_KI, JSON.stringify(kiSpeicher));
+    else if (kiAltKlartext) localStorage.setItem(LS_KI, JSON.stringify(kiAltKlartext));
+    else localStorage.removeItem(LS_KI);
+    return true;
+  } catch (e) { return false; }
+}
+const kiPinVorhanden = () => !!(kiSpeicher && kiSpeicher.v === 2 && kiSpeicher.salt && kiSpeicher.pruef);
+const kiGespeicherteAnbieter = () => kiPinVorhanden() ? Object.keys(kiSpeicher.codes || {}).filter(k => kiInfo(k)) : Object.keys(kiAltKlartext || {});
+
+async function kiGeheimnisAusPin(pin, saltB64, iter) {
+  const basis = await crypto.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: kiUnb64(saltB64), iterations: iter || KI_PIN_ITER, hash: 'SHA-256' },
+    basis, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+async function kiChiffrieren(key, text) {
+  const iv = kiZufall(12);
+  const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(text));
+  return { iv: kiB64(iv), d: kiB64(ct) };
+}
+async function kiDechiffrieren(key, eintrag) {
+  const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: kiUnb64(eintrag.iv) }, key, kiUnb64(eintrag.d));
+  return new TextDecoder().decode(pt);
+}
+async function kiAlleChiffrieren(key) {
+  const codes = {};
+  for (const id of Object.keys(kiCodes)) if (kiCodes[id]) codes[id] = await kiChiffrieren(key, kiCodes[id]);
+  return codes;
+}
+// Speichert die Codes im Arbeitsspeicher chiffriert. Ohne PIN wird nichts gespeichert.
+async function kiCodesSpeichern() {
+  if (!kiEntsperrt || !kiPinKey || !kiSpeicher) return false;
+  try { kiSpeicher.codes = await kiAlleChiffrieren(kiPinKey); kiSpeicher.fehler = Object.keys(kiFehlerhaft).filter(k => kiFehlerhaft[k]); return kiSpeicherSchreiben(); }
+  catch (e) { return false; }
+}
+
+async function kiPinAnlegen(pin) {
+  const salt = kiB64(kiZufall(16));
+  const key = await kiGeheimnisAusPin(pin, salt, KI_PIN_ITER);
+  if (kiAltKlartext) { Object.keys(kiAltKlartext).forEach(k => { if (!kiCodes[k]) kiCodes[k] = kiAltKlartext[k]; }); }
+  const neu = { v: 2, salt, iter: KI_PIN_ITER, pruef: await kiChiffrieren(key, KI_PIN_PRUEF), codes: {}, fehler: [], fehlversuche: 0, sperreBis: 0, sperrstufe: 0 };
+  kiSpeicher = neu; kiAltKlartext = null;
+  kiPinKey = key; kiEntsperrt = true;
+  await kiCodesSpeichern();
+  kiSperrUhrStarten();
+}
+async function kiPinPruefen(pin) {
+  if (!kiPinVorhanden()) return false;
+  try {
+    const key = await kiGeheimnisAusPin(pin, kiSpeicher.salt, kiSpeicher.iter);
+    const t = await kiDechiffrieren(key, kiSpeicher.pruef);
+    if (t !== KI_PIN_PRUEF) return false;
+    const codes = {};
+    for (const id of Object.keys(kiSpeicher.codes || {})) {
+      try { codes[id] = await kiDechiffrieren(key, kiSpeicher.codes[id]); } catch (e) {}
+    }
+    kiCodes = codes;
+    kiFehlerhaft = {};
+    (kiSpeicher.fehler || []).forEach(k => { kiFehlerhaft[k] = true; });
+    kiPinKey = key; kiEntsperrt = true;
+    kiSpeicher.fehlversuche = 0; kiSpeicher.sperreBis = 0;   // sperrstufe bleibt: weitere Sperren werden länger
+    kiSpeicherSchreiben();
+    kiSperrUhrStarten();
+    return true;
+  } catch (e) { return false; }
+}
+function kiSperren() {
+  if (!kiEntsperrt) return;
+  kiEntsperrt = false; kiPinKey = null; kiCodes = {}; kiFehlerhaft = {};
+  clearTimeout(kiSperrTimer);
+  kicWahl = null;
+  kicRender();
+}
+function kiSperrUhrStarten() {
+  clearTimeout(kiSperrTimer);
+  if (kiEntsperrt) kiSperrTimer = setTimeout(kiSperren, KI_SPERRE_MS);
+}
+function kiAktivitaet() { if (kiEntsperrt) kiSperrUhrStarten(); }
+
+// Fehlversuche
+function kiWartezeitRest() { return kiSpeicher && kiSpeicher.sperreBis ? Math.max(0, kiSpeicher.sperreBis - Date.now()) : 0; }
+function kiFehlversuch() {
+  if (!kiSpeicher) return;
+  kiSpeicher.fehlversuche = (kiSpeicher.fehlversuche || 0) + 1;
+  if (kiSpeicher.fehlversuche >= 5) {
+    const stufe = kiSpeicher.sperrstufe || 0;
+    kiSpeicher.sperreBis = Date.now() + 30000 * Math.pow(2, stufe);
+    kiSpeicher.sperrstufe = stufe + 1;
+    kiSpeicher.fehlversuche = 0;
+  }
+  kiSpeicherSchreiben();
+}
+
+function kiPinFeld(id, label) {
+  const inp = el('input', { type: 'password', id, inputmode: 'numeric', pattern: '[0-9]*', maxlength: '8', autocomplete: 'off', 'aria-label': label, class: 'pin-feld' });
+  inp.addEventListener('input', () => { inp.value = inp.value.replace(/[^0-9]/g, '').slice(0, 8); kiAktivitaet(); });
+  return el('div', { class: 'f pin-gruppe' }, [el('label', { class: 'lbl', for: id }, label), inp]);
+}
+
+function kiPinRender() {
+  const box = $('kicPin'); if (!box) return;
+  const inhalt = $('kicInhalt');
+  const offen = kiEntsperrt || (!kiPinVorhanden() && !kiAltKlartext && kiPinModus !== 'neu');
+  // Ohne PIN und ohne alte Codes: Anbieterwahl frei; die PIN wird beim ersten Verbinden angelegt.
+  inhalt.classList.toggle('hidden', !offen);
+  box.innerHTML = '';
+  if (offen && kiPinModus !== 'aendern') { box.classList.add('hidden'); return; }
+  box.classList.remove('hidden');
+  const msg = el('div', { class: 'hilfe-msg bad hidden', id: 'pinMsg', role: 'alert' });
+  const hinweis = el('p', { class: 'note' }, 'Der Code ist nur auf diesem Gerät gespeichert; auf jedem Gerät einmal einrichten.');
+  if (kiPinModus === 'neu' || (!kiPinVorhanden() && kiAltKlartext)) {
+    kiPinModus = 'neu';
+    box.append(el('h3', {}, '🔒 PIN anlegen'));
+    box.append(el('p', { class: 'note', style: 'margin:0 0 8px' }, kiAltKlartext
+      ? 'Deine schon gespeicherten KI-Zugänge werden mit der PIN geschützt. Wähle eine PIN mit 4 bis 8 Ziffern.'
+      : 'Damit nur du den KI-Chat benutzen kannst, wähle eine PIN mit 4 bis 8 Ziffern.'));
+    const a = kiPinFeld('pinNeu1', 'Neue PIN'), b = kiPinFeld('pinNeu2', 'Neue PIN wiederholen');
+    const btn = el('button', { class: 'btn pri pin-btn', type: 'button', id: 'pinSpeichern' }, 'PIN speichern');
+    btn.addEventListener('click', async () => {
+      const p1 = $('pinNeu1').value, p2 = $('pinNeu2').value;
+      const zeige = (t) => { msg.textContent = t; msg.classList.remove('hidden'); };
+      if (!kiPinGueltig(p1)) { zeige('Die PIN muss aus 4 bis 8 Ziffern bestehen.'); $('pinNeu1').focus(); return; }
+      if (p1 !== p2) { zeige('Die beiden PINs sind nicht gleich. Bitte nochmals eingeben.'); $('pinNeu2').value = ''; $('pinNeu2').focus(); return; }
+      btn.disabled = true;
+      try {
+        await kiPinAnlegen(p1);
+        kiPinModus = null;
+        kicRender();
+        toast('✓ PIN gespeichert. Der KI-Chat ist geschützt.');
+      } catch (e) { zeige('Die PIN konnte nicht gespeichert werden.'); }
+      finally { btn.disabled = false; }
+    });
+    box.append(a, b, btn, msg, hinweis);
+    if (kiAltKlartext) box.append(kiVergessenKnopf());
+    return;
+  }
+  if (kiPinModus === 'aendern') {
+    box.append(el('h3', {}, 'PIN ändern'));
+    const alt = kiPinFeld('pinAlt', 'Alte PIN'), n1 = kiPinFeld('pinNeu1', 'Neue PIN'), n2 = kiPinFeld('pinNeu2', 'Neue PIN wiederholen');
+    const btn = el('button', { class: 'btn pri pin-btn', type: 'button', id: 'pinAendernOk' }, 'Neue PIN speichern');
+    const abbr = el('button', { class: 'btn pin-btn', type: 'button', id: 'pinAendernAbbr' }, 'Abbrechen');
+    abbr.addEventListener('click', () => { kiPinModus = null; kicRender(); });
+    btn.addEventListener('click', async () => {
+      const zeige = (t) => { msg.textContent = t; msg.classList.remove('hidden'); };
+      if (kiWartezeitRest() > 0) { zeige(kiWarteText()); return; }
+      const pa = $('pinAlt').value, p1 = $('pinNeu1').value, p2 = $('pinNeu2').value;
+      if (!kiPinGueltig(p1)) { zeige('Die neue PIN muss aus 4 bis 8 Ziffern bestehen.'); return; }
+      if (p1 !== p2) { zeige('Die beiden neuen PINs sind nicht gleich. Bitte nochmals eingeben.'); $('pinNeu2').value = ''; return; }
+      btn.disabled = true;
+      try {
+        let ok = false;
+        try {
+          const k = await kiGeheimnisAusPin(pa, kiSpeicher.salt, kiSpeicher.iter);
+          ok = (await kiDechiffrieren(k, kiSpeicher.pruef)) === KI_PIN_PRUEF;
+        } catch (e) { ok = false; }
+        if (!ok) {
+          kiFehlversuch(); $('pinAlt').value = '';
+          zeige(kiWartezeitRest() > 0 ? 'Die alte PIN ist falsch. ' + kiWarteText() : 'Die alte PIN ist falsch.');
+          return;
+        }
+        const salt = kiB64(kiZufall(16));
+        const key = await kiGeheimnisAusPin(p1, salt, KI_PIN_ITER);
+        kiSpeicher.salt = salt; kiSpeicher.iter = KI_PIN_ITER;
+        kiSpeicher.pruef = await kiChiffrieren(key, KI_PIN_PRUEF);
+        kiPinKey = key;
+        kiSpeicher.fehlversuche = 0; kiSpeicher.sperreBis = 0;   // sperrstufe bleibt: weitere Sperren werden länger
+        await kiCodesSpeichern();
+        kiPinModus = null;
+        kicRender();
+        toast('✓ PIN geändert.');
+      } finally { btn.disabled = false; }
+    });
+    box.append(alt, n1, n2, el('div', { class: 'actions' }, [btn, abbr]), msg);
+    return;
+  }
+  // gesperrt
+  box.append(el('h3', {}, '🔒 KI-Chat gesperrt'));
+  box.append(el('p', { class: 'note', style: 'margin:0 0 8px' }, 'Bitte gib deine PIN ein, um den KI-Chat zu öffnen.'));
+  const f = kiPinFeld('pinEingabe', 'PIN');
+  const btn = el('button', { class: 'btn pri pin-btn', type: 'button', id: 'pinOeffnen' }, 'Öffnen');
+  const versuch = async () => {
+    const zeige = (t) => { msg.textContent = t; msg.classList.remove('hidden'); };
+    if (kiWartezeitRest() > 0) { zeige(kiWarteText()); return; }
+    const p = $('pinEingabe').value;
+    if (!p) { zeige('Bitte die PIN eingeben.'); return; }
+    btn.disabled = true;
+    try {
+      const ok = await kiPinPruefen(p);
+      $('pinEingabe') && ($('pinEingabe').value = '');
+      if (ok) { kiPinModus = null; kicRender(); return; }
+      kiFehlversuch();
+      zeige(kiWartezeitRest() > 0 ? 'Falsche PIN. ' + kiWarteText() : 'Falsche PIN. Bitte nochmals versuchen.');
+      if ($('pinEingabe')) $('pinEingabe').focus();
+    } finally { btn.disabled = false; kiWarteAnzeige(); }
+  };
+  btn.addEventListener('click', versuch);
+  f.querySelector('input').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); versuch(); } });
+  box.append(f, btn, msg, hinweis, kiVergessenKnopf());
+  kiWarteAnzeige();
+}
+function kiWarteText() { return 'Zu viele Fehlversuche. Bitte ' + Math.ceil(kiWartezeitRest() / 1000) + ' Sekunden warten.'; }
+function kiWarteAnzeige() {
+  clearTimeout(kiWarteTimer);
+  const rest = kiWartezeitRest();
+  const btn = $('pinOeffnen');
+  if (btn) btn.disabled = rest > 0;
+  if (rest > 0) {
+    const msg = $('pinMsg');
+    if (msg) { msg.textContent = kiWarteText(); msg.classList.remove('hidden'); }
+    kiWarteTimer = setTimeout(() => { if (kiWartezeitRest() <= 0) { const b = $('pinOeffnen'); if (b) b.disabled = false; const m = $('pinMsg'); if (m) m.classList.add('hidden'); } else kiWarteAnzeige(); }, 1000);
+  }
+}
+function kiVergessenKnopf() {
+  const b = el('button', { class: 'btn pin-link', type: 'button', id: 'pinVergessen' }, 'PIN vergessen?');
+  b.addEventListener('click', async () => {
+    const r = await askDialog('PIN vergessen?', 'Alle gespeicherten KI-Zugänge und die PIN werden gelöscht. Danach kannst du alles neu einrichten. Deine Abrechnungen bleiben erhalten.',
+      [{ id: 'weg', label: 'KI-Zugänge und PIN löschen' }, { id: 'abbr', label: 'Abbrechen', pri: true }]);
+    if (r !== 'weg') return;
+    kiSpeicher = null; kiAltKlartext = null; kiCodes = {}; kiFehlerhaft = {}; kiPinKey = null; kiEntsperrt = false; kiPinModus = null;
+    try { localStorage.removeItem(LS_KI); } catch (e) {}
+    kicWahl = null; kicVerlauf = [];
+    kicRender();
+    toast('KI-Zugänge und PIN gelöscht.');
+  });
+  return b;
+}
+function kiPinHooks() {
+  ['pointerdown', 'keydown', 'input'].forEach(ev => document.addEventListener(ev, kiAktivitaet, true));
+  window.addEventListener('pagehide', () => kiSperren());
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') kiSperren(); });
 }
 
 /* =====================================================================
@@ -2131,7 +3059,7 @@ async function importJsonFile(file) {
     const hh = new Date(); const stamp = todayStr() + '-' + pad(hh.getHours()) + pad(hh.getMinutes());
     download('Tagesabrechnung_Sicherung_vor_Import_' + stamp + '.json', JSON.stringify(cur, null, 2), 'application/json');
   } catch (e) {}
-  // Schreiben mit Rücknahme: alle betroffenen Schlüssel merken, bei Fehler zurücksetzen
+  // Schreiben mit Rücknahme: alle betroffenen Speicher-Einträge merken, bei Fehler zurücksetzen
   const keys = good.map(([d]) => LS_DAY + d).concat(takeSettings ? [LS_SETTINGS] : []);
   const snap = {};
   keys.forEach(k => { snap[k] = localStorage.getItem(k); });
@@ -2717,6 +3645,7 @@ function toast(msg) {
   clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
 }
 function showTab(name) {
+  if (name !== 'tag' && typeof kiSperren === 'function') kiSperren();
   if (seiteOffen) schliesseSeite(true);
   if (pricesUnlocked && $('tab-' + name).classList.contains('hidden')) { pricesUnlocked = false; priceScope = 'all'; renderPriceLock(); }
   ['tag', 'monat', 'mehr'].forEach(t => {
@@ -3391,6 +4320,8 @@ $('ocrEndeGal').addEventListener('click', () => ocrPick('ende', true));
   savedList = await Storage.listDays();
   $('monthInput').value = currentDate.slice(0, 7);
   buildPageMenu();
+  initHilfe();
+  initKiChat();
   await openDay(currentDate);
   renderSettings();
   showTab('tag'); showPage(0);
